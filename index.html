@@ -7,14 +7,14 @@
   <meta name="theme-color" content="#0b100e">
   <title>Akita MeshTAK | Off-grid ATAK communications</title>
   <link rel="canonical" href="https://akitalabsinc.github.io/akita-meshtak/">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./images/akita-meshtak-logo.png" type="image/png">
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
-      <a class="brand" href="./"><img src="./favicon.svg" width="32" height="32" alt="">Akita MeshTAK</a>
+      <a class="brand" href="./"><img class="brand-logo" src="./images/akita-meshtak-logo.png" width="1536" height="1024" alt="Akita MeshTAK"></a>
       <nav aria-label="Main navigation">
         <a class="header-detail" href="#how-it-works">How it works</a>
         <a class="button button-outline button-small" href="#inquire">Contact sales</a>
@@ -34,22 +34,21 @@
           </div>
         </div>
         <figure class="hero-figure">
-          <img src="./images/field-concept.webp" alt="A compact radio and phone on a rocky overlook above an evergreen valley" width="1536" height="1024" fetchpriority="high">
-          <figcaption>Field setup concept</figcaption>
+          <img src="./images/search-and-rescue.webp" alt="Illustration of search-and-rescue volunteers checking a phone and field radio above a forested valley" width="1536" height="1024" fetchpriority="high">
         </figure>
       </div>
       <dl class="wrap callouts">
         <div class="callout"><dt>Field app</dt><dd>ATAK on Android</dd></div>
         <div class="callout"><dt>Onboard radio</dt><dd>915 MHz LoRa</dd></div>
-        <div class="callout"><dt>Validated on the bench</dt><dd>Heltec V3 and V4</dd></div>
+        <div class="callout"><dt>Link security</dt><dd>Encrypted mesh traffic</dd></div>
       </dl>
     </section>
     <section class="wrap section split" id="how-it-works" aria-labelledby="workflow-title">
       <div>
         <h2 id="workflow-title">From ATAK to the mesh</h2>
         <ol class="steps">
-          <li><div><h3>Pair your Android device.</h3><p>Connect the Akita MeshTAK plugin in ATAK to a provisioned Heltec over Bluetooth or USB.</p></div></li>
-          <li><div><h3>Run one radio per station.</h3><p>The onboard LoRa pilot uses a single Heltec for each station. Check the radio state and switch LoRa on or off from ATAK.</p></div></li>
+          <li><div><h3>Pair your Android device.</h3><p>Connect the Akita MeshTAK plugin in ATAK to a provisioned MeshTAK radio over Bluetooth or USB.</p></div></li>
+          <li><div><h3>Run one radio per station.</h3><p>Each station uses a single onboard LoRa radio. Check its status and switch LoRa on or off from ATAK.</p></div></li>
           <li><div><h3>Extend coverage with compatible relays.</h3><p>A stock Meshtastic node can relay private MeshTAK traffic when its region, modem preset, and frequency slot match and its rebroadcast settings permit it.</p></div></li>
         </ol>
       </div>
@@ -65,8 +64,8 @@
           <p>A pilot lets your team test coverage in its own terrain, confirm relay compatibility, and check delivery of position reports and short messages.</p>
         </div>
         <div class="evaluation-grid">
-          <article><h3>Hardware</h3><p>Onboard 915 MHz has been bench-tested on the Heltec WiFi LoRa 32 V3 and V4.</p></article>
-          <article><h3>Relay compatibility</h3><p>A stock Heltec Wireless Tracker V1.1 forwarded MeshTAK traffic in a controlled bench test.</p></article>
+          <article><h3>Private channel</h3><p>Provision your team's radios with a shared channel key for encrypted position reports and chat.</p></article>
+          <article><h3>Relay compatibility</h3><p>Compatible Meshtastic relays can forward encrypted MeshTAK traffic without access to your team's channel key.</p></article>
           <article><h3>Commercial licensing</h3><p>Ask about plugin seats, firmware licenses, provisioning assistance, and evaluation kits.</p></article>
         </div>
       </div>
@@ -86,6 +85,12 @@
       </div>
     </section>
   </main>
-  <footer class="wrap footer"><p>Akita MeshTAK</p><a href="#inquire">Contact sales</a></footer>
+  <footer class="wrap footer">
+    <div>
+      <p class="footer-company">Akita Labs Inc.</p>
+      <address>4551 Zimmerman Avenue<br>Niagara Falls, ON, Canada</address>
+    </div>
+    <a href="#inquire">Contact sales</a>
+  </footer>
 </body>
 </html>
