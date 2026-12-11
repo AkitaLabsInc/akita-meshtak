@@ -3,12 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Bring ATAK positions and team chat to compatible LoRa radios. Talk with Akita Labs about a demo, pilot, or licensing quote.">
+  <meta name="description" content="Off-grid ATAK on Android for search and rescue and field teams. Share Cursor on Target positions and GeoChat over LoRa, then sync with PureblackTAC over TLS.">
   <meta name="theme-color" content="#0b100e">
   <title>Akita MeshTAK | Off-grid ATAK communications</title>
   <link rel="canonical" href="https://akitalabsinc.github.io/akita-meshtak/">
   <link rel="icon" href="./images/akita-meshtak-logo.png" type="image/png">
   <link rel="stylesheet" href="./style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Akita MeshTAK">
+  <meta property="og:description" content="Off-grid ATAK on Android for search and rescue and field teams. Share Cursor on Target positions and GeoChat over LoRa, then sync with PureblackTAC over TLS.">
+  <meta property="og:url" content="https://akitalabsinc.github.io/akita-meshtak/">
+  <meta property="og:image" content="https://akitalabsinc.github.io/akita-meshtak/images/search-and-rescue.webp">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Akita MeshTAK",
+  "description": "Off-grid ATAK on Android for search and rescue and field teams. Share Cursor on Target positions and GeoChat over LoRa, then sync with PureblackTAC over TLS.",
+  "applicationCategory": "CommunicationApplication",
+  "operatingSystem": "Android (ATAK-CIV)",
+  "url": "https://akitalabsinc.github.io/akita-meshtak/",
+  "screenshot": "https://akitalabsinc.github.io/akita-meshtak/images/search-and-rescue.webp",
+  "featureList": [
+    "Cursor on Target positions over LoRa",
+    "ATAK GeoChat with mesh delivery receipts",
+    "Bluetooth LE and USB connections",
+    "Regional onboard LoRa profiles",
+    "PureblackTAC map synchronization"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "Akita Labs Inc."
+  }
+}
+  </script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -27,7 +55,7 @@
         <div class="hero-copy">
           <p class="eyebrow">ATAK + LoRa</p>
           <h1 id="headline">Stay connected<br><em>off the grid.</em></h1>
-          <p class="intro">Share positions and short messages from ATAK over a LoRa mesh when cellular coverage drops out.</p>
+          <p class="intro">Share Cursor on Target positions and GeoChat from ATAK over a LoRa mesh when cellular coverage drops out. Bring field updates into PureblackTAC when a server connection is available.</p>
           <div class="actions">
             <a class="button button-primary" href="#inquire">Request a demo or quote</a>
             <a class="button button-outline" href="#how-it-works">See how it works</a>
@@ -39,7 +67,7 @@
       </div>
       <dl class="wrap callouts">
         <div class="callout"><dt>Field app</dt><dd>ATAK on Android</dd></div>
-        <div class="callout"><dt>Onboard radio</dt><dd>915 MHz LoRa</dd></div>
+        <div class="callout"><dt>Onboard radio</dt><dd>Regional LoRa profiles</dd></div>
         <div class="callout"><dt>Link security</dt><dd>Encrypted mesh traffic</dd></div>
       </dl>
     </section>
@@ -48,13 +76,24 @@
         <h2 id="workflow-title">From ATAK to the mesh</h2>
         <ol class="steps">
           <li><div><h3>Pair your Android device.</h3><p>Connect the Akita MeshTAK plugin in ATAK to a provisioned MeshTAK radio over Bluetooth or USB.</p></div></li>
-          <li><div><h3>Run one radio per station.</h3><p>Each station uses a single onboard LoRa radio. Check its status and switch LoRa on or off from ATAK.</p></div></li>
+          <li><div><h3>Run one radio per station.</h3><p>An onboard station uses one radio. Use ATAK to read its status, set the regional profile, and turn LoRa on or off. Match the radio and antenna to the selected band.</p></div></li>
           <li><div><h3>Extend coverage with compatible relays.</h3><p>A stock Meshtastic node can relay private MeshTAK traffic when its region, modem preset, and frequency slot match and its rebroadcast settings permit it.</p></div></li>
         </ol>
       </div>
       <figure class="product-figure">
         <img src="./images/onboard-lora.webp" alt="Akita MeshTAK menu in ATAK showing options to turn onboard LoRa on or off and read its status" width="1440" height="648" loading="lazy">
         <figcaption>Onboard LoRa controls in the ATAK plugin</figcaption>
+      </figure>
+    </section>
+    <section class="wrap section split" aria-labelledby="cop-title">
+      <div>
+        <h2 id="cop-title">From the field to the operations console</h2>
+        <p>When the phone has a TLS connection to <a href="../pureblacktac/">PureblackTAC</a>, new radio position reports update the same shared marker. Clear that marker in ATAK or the server console to remove the shared record.</p>
+        <p>MeshTAK records a peer receipt for supported mesh messages. Teams can hand off data package references over LoRa and fetch the actual files from their TAK server.</p>
+      </div>
+      <figure class="product-figure">
+        <img src="./images/niagara-cot.webp" width="783" height="606" loading="lazy" alt="PureblackTAC map showing three Cursor on Target training markers near Zimmerman Avenue in Niagara Falls">
+        <figcaption>CoT training positions near Zimmerman Avenue, Niagara Falls</figcaption>
       </figure>
     </section>
     <section class="evaluation section" aria-labelledby="evaluation-title">
