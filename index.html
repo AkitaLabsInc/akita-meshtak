@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="mesh">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Off-grid ATAK on Android for search and rescue and field teams. Share Cursor on Target positions and GeoChat over LoRa, then sync with PureblackTAC over TLS.">
-  <meta name="theme-color" content="#0b100e">
+  <meta name="description" content="Off-grid ATAK on Android for search and rescue and field teams. Share Cursor on Target positions and GeoChat over LoRa, then connect to PureblackTAC over TLS.">
+  <meta name="theme-color" content="#f5f3eb">
   <title>Akita MeshTAK | Off-grid ATAK communications</title>
   <link rel="canonical" href="https://akitalabsinc.github.io/akita-meshtak/">
   <link rel="icon" href="./images/akita-meshtak-logo.png" type="image/png">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=field-guide">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Akita MeshTAK">
-  <meta property="og:description" content="Off-grid ATAK on Android for search and rescue and field teams. Share Cursor on Target positions and GeoChat over LoRa, then sync with PureblackTAC over TLS.">
+  <meta property="og:description" content="Off-grid ATAK on Android for search and rescue and field teams. Share Cursor on Target positions and GeoChat over LoRa, then connect to PureblackTAC over TLS.">
   <meta property="og:url" content="https://akitalabsinc.github.io/akita-meshtak/">
   <meta property="og:image" content="https://akitalabsinc.github.io/akita-meshtak/images/search-and-rescue.webp">
   <script type="application/ld+json">
@@ -19,11 +19,11 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Akita MeshTAK",
-  "description": "Off-grid ATAK on Android for search and rescue and field teams. Share Cursor on Target positions and GeoChat over LoRa, then sync with PureblackTAC over TLS.",
+  "description": "Off-grid ATAK on Android for search and rescue and field teams. Share Cursor on Target positions and GeoChat over LoRa, then connect to PureblackTAC over TLS.",
   "applicationCategory": "CommunicationApplication",
   "operatingSystem": "Android (ATAK-CIV)",
   "url": "https://akitalabsinc.github.io/akita-meshtak/",
-  "screenshot": "https://akitalabsinc.github.io/akita-meshtak/images/search-and-rescue.webp",
+  "screenshot": "https://akitalabsinc.github.io/akita-meshtak/images/onboard-lora.webp",
   "featureList": [
     "Cursor on Target positions over LoRa",
     "ATAK GeoChat with mesh delivery receipts",
@@ -40,90 +40,141 @@
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="./"><img class="brand-logo" src="./images/akita-meshtak-logo.png" width="1536" height="1024" alt="Akita MeshTAK"></a>
+      <a class="brand" href="./">
+        <img src="./images/akita-meshtak-logo.png" width="1536" height="1024" alt="Akita MeshTAK">
+      </a>
       <nav aria-label="Main navigation">
-        <a class="header-detail" href="#how-it-works">How it works</a>
-        <a class="button button-outline button-small" href="#inquire">Contact sales</a>
+        <a class="nav-detail" href="#how-it-works">How it works</a>
+        <a class="nav-detail" href="#field-to-server">Field to server</a>
+        <a class="nav-contact" href="#inquire">Contact sales <span aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
-  <main id="main">
-    <section class="hero" aria-labelledby="headline">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1 id="headline">Stay connected<br><em>off the grid.</em></h1>
-          <p class="intro">Share Cursor on Target positions and GeoChat from ATAK over a LoRa mesh when cellular coverage drops out. Bring field updates into PureblackTAC when a server connection is available.</p>
+
+  <main id="main" tabindex="-1">
+    <section class="wrap hero" aria-labelledby="headline">
+      <div class="hero-head">
+        <h1 id="headline">Keep your team <em>on the map.</em></h1>
+        <div class="hero-brief">
+          <p class="intro">Akita MeshTAK carries ATAK positions and GeoChat over LoRa when cellular coverage drops out. Bring field updates into PureblackTAC when a server connection is available.</p>
           <div class="actions">
-            <a class="button button-primary" href="#inquire">Request a demo or quote</a>
-            <a class="button button-outline" href="#how-it-works">See how it works</a>
+            <a class="button" href="#inquire">Request a demo <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#how-it-works">See how it works <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <figure class="hero-figure">
-          <img src="./images/search-and-rescue.webp" alt="Illustration of search-and-rescue volunteers checking a phone and field radio above a forested valley" width="1536" height="1024" fetchpriority="high">
+      </div>
+      <div class="hero-image">
+        <img src="./images/search-and-rescue.webp" alt="Illustration of search-and-rescue team members checking a phone and radio above a forested valley" width="1536" height="1024" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="wrap section" id="how-it-works" aria-labelledby="workflow-title">
+      <div class="section-heading">
+        <h2 id="workflow-title">From ATAK to the mesh</h2>
+        <p>Each onboard station pairs an Android device with one MeshTAK radio. Stations can communicate directly or use a compatible Meshtastic relay.</p>
+      </div>
+
+      <figure class="mesh-path">
+        <ol class="mesh-nodes" aria-label="Example relay path">
+          <li>
+            <span class="node-point" aria-hidden="true"></span>
+            <strong>Field station</strong>
+            <span>ATAK and MeshTAK radio</span>
+          </li>
+          <li>
+            <span class="node-point relay-point" aria-hidden="true"></span>
+            <strong>Meshtastic relay</strong>
+            <span>Compatible LoRa settings</span>
+          </li>
+          <li>
+            <span class="node-point" aria-hidden="true"></span>
+            <strong>Receiving station</strong>
+            <span>ATAK and MeshTAK radio</span>
+          </li>
+        </ol>
+        <figcaption>A compatible relay can forward encrypted traffic while the channel key stays with your team.</figcaption>
+      </figure>
+
+      <div class="radio-details">
+        <dl class="setup-list">
+          <div>
+            <dt>Pair your device</dt>
+            <dd>Connect the MeshTAK plugin in ATAK to a provisioned radio over Bluetooth or USB.</dd>
+          </div>
+          <div>
+            <dt>Set your radio profile</dt>
+            <dd>Select the profile for your region and use a radio and antenna rated for its band. Turn LoRa on or off and check its status in ATAK.</dd>
+          </div>
+          <div>
+            <dt>Use compatible relays</dt>
+            <dd>Existing Meshtastic nodes can relay traffic when the region, modem preset, and frequency slot match and rebroadcast settings allow it.</dd>
+          </div>
+        </dl>
+        <figure class="radio-screen">
+          <img src="./images/onboard-lora.webp" alt="ATAK menu with controls to turn onboard LoRa on or off and read radio status" width="1440" height="648" loading="lazy">
+          <figcaption>Onboard LoRa controls in ATAK</figcaption>
         </figure>
       </div>
     </section>
-    <section class="wrap section split" id="how-it-works" aria-labelledby="workflow-title">
-      <div>
-        <h2 id="workflow-title">From ATAK to the mesh</h2>
-        <ol class="steps">
-          <li><div><h3>Pair your Android device.</h3><p>Connect the Akita MeshTAK plugin in ATAK to a provisioned MeshTAK radio over Bluetooth or USB.</p></div></li>
-          <li><div><h3>Run one radio per station.</h3><p>An onboard station uses one radio. Use ATAK to read its status, set the regional profile, and turn LoRa on or off. Match the radio and antenna to the selected band.</p></div></li>
-          <li><div><h3>Extend coverage with compatible relays.</h3><p>A stock Meshtastic node can relay private MeshTAK traffic when its region, modem preset, and frequency slot match and its rebroadcast settings permit it.</p></div></li>
-        </ol>
-      </div>
-      <figure class="product-figure">
-        <img src="./images/onboard-lora.webp" alt="Akita MeshTAK menu in ATAK showing options to turn onboard LoRa on or off and read its status" width="1440" height="648" loading="lazy">
-        <figcaption>Onboard LoRa controls in the ATAK plugin</figcaption>
-      </figure>
-    </section>
-    <section class="wrap section split" aria-labelledby="cop-title">
-      <div>
-        <h2 id="cop-title">From the field to the operations console</h2>
-        <p>When the phone has a TLS connection to <a href="../pureblacktac/">PureblackTAC</a>, new radio position reports update the same shared marker. Clear that marker in ATAK or the server console to remove the shared record.</p>
-        <p>MeshTAK records a peer receipt for supported mesh messages. Teams can hand off data package references over LoRa and fetch the actual files from their TAK server.</p>
-      </div>
-      <figure class="product-figure">
-        <img src="./images/niagara-cot.webp" width="783" height="606" loading="lazy" alt="PureblackTAC map showing three Cursor on Target training markers near Zimmerman Avenue in Niagara Falls">
-        <figcaption>CoT training positions near Zimmerman Avenue, Niagara Falls</figcaption>
-      </figure>
-    </section>
-    <section class="evaluation section" aria-labelledby="evaluation-title">
-      <div class="wrap">
-        <div class="evaluation-intro">
-          <h2 id="evaluation-title">Plan a field pilot</h2>
-          <p>A pilot lets your team test coverage in its own terrain, confirm relay compatibility, and check delivery of position reports and short messages.</p>
+
+    <section class="map-section" id="field-to-server" aria-labelledby="cop-title">
+      <div class="wrap section map-layout">
+        <div class="map-copy">
+          <h2 id="cop-title">From the field to the shared map</h2>
+          <p>When the phone connects over TLS to <a href="../pureblacktac/">PureblackTAC</a>, Cursor on Target position reports update the shared marker. Operators can clear that record from ATAK or the PureblackTAC console.</p>
+          <p>Peer receipts confirm delivery for supported mesh messages. Teams can send data package references over LoRa and retrieve the files from their TAK server.</p>
         </div>
-        <div class="evaluation-grid">
-          <article><h3>Private channel</h3><p>Provision your team's radios with a shared channel key for encrypted position reports and chat.</p></article>
-          <article><h3>Relay compatibility</h3><p>Compatible Meshtastic relays can forward encrypted MeshTAK traffic without access to your team's channel key.</p></article>
-          <article><h3>Commercial licensing</h3><p>Ask about plugin seats, firmware licenses, provisioning assistance, and evaluation kits.</p></article>
-        </div>
+        <figure class="map-screen">
+          <img src="./images/niagara-cot.webp" width="783" height="606" loading="lazy" alt="PureblackTAC map with Cursor on Target training markers near Zimmerman Avenue in Niagara Falls">
+          <figcaption>Cursor on Target training view near Zimmerman Avenue, Niagara Falls</figcaption>
+        </figure>
       </div>
     </section>
-    <section class="wrap section contact" id="inquire" aria-labelledby="contact-title">
-      <div class="contact-copy">
-        <h2 id="contact-title">Discuss your MeshTAK setup</h2>
-        <p>Tell us how your team uses ATAK, roughly how many stations you need, and what you want to evaluate.</p>
-      </div>
-      <div class="form-panel">
-        <ul class="inquiry-options" aria-label="Sales inquiry options">
-          <li><div><h3>Demo</h3><p>See how it fits your workflow.</p></div><a class="button button-primary" href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20demo%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20demo%20for%20Akita%20MeshTAK.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20see%3F%0D%0A%0D%0AThank%20you.">Request a demo</a></li>
-          <li><div><h3>Pilot</h3><p>Evaluate the product with your team.</p></div><a class="button button-outline" href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20pilot%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20pilot%20for%20Akita%20MeshTAK.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20test%2C%20and%20when%3F%0D%0A%0D%0AThank%20you.">Discuss a pilot</a></li>
-          <li><div><h3>Quote</h3><p>Discuss licensing and support.</p></div><a class="button button-outline" href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20quote%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20quote%20for%20Akita%20MeshTAK.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AHow%20many%20users%2C%20stations%2C%20or%20sites%20would%20the%20quote%20cover%3F%0D%0A%0D%0AThank%20you.">Request a quote</a></li>
-        </ul>
-        <p class="inquiry-email">The links open your email app. You can also email <a href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20sales%20inquiry">info@akitaengineering.com</a> directly.</p>
+
+    <section class="contact" id="inquire" aria-labelledby="contact-title">
+      <div class="wrap section contact-layout">
+        <div class="contact-copy">
+          <h2 id="contact-title">Plan a field pilot</h2>
+          <p>Test coverage in your terrain, check relay compatibility, and verify position and message delivery with your team.</p>
+          <p>Tell us how you use ATAK, how many stations you need, and what you want to evaluate.</p>
+        </div>
+        <div>
+          <ul class="inquiry-options" aria-label="Sales inquiry options">
+            <li>
+              <a href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20demo%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20demo%20for%20Akita%20MeshTAK.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20see%3F%0D%0A%0D%0AThank%20you.">
+                <span><strong>Request a demo</strong><small>See the ATAK workflow and radio controls.</small></span>
+                <span class="inquiry-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20pilot%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20pilot%20for%20Akita%20MeshTAK.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20test%2C%20and%20when%3F%0D%0A%0D%0AThank%20you.">
+                <span><strong>Discuss a pilot</strong><small>Plan a field evaluation with your team.</small></span>
+                <span class="inquiry-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20quote%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20quote%20for%20Akita%20MeshTAK.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AHow%20many%20users%2C%20stations%2C%20or%20sites%20would%20the%20quote%20cover%3F%0D%0A%0D%0AThank%20you.">
+                <span><strong>Request a quote</strong><small>Ask about seats, radio firmware, and support.</small></span>
+                <span class="inquiry-arrow" aria-hidden="true">↗</span>
+              </a>
+            </li>
+          </ul>
+          <p class="inquiry-email">These links open your email app. You can also write to <a href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20sales%20inquiry">info@akitaengineering.com</a>.</p>
+        </div>
       </div>
     </section>
   </main>
-  <footer class="wrap footer">
-    <div>
-      <p class="footer-company">Akita Labs Inc.</p>
-      <address>4551 Zimmerman Avenue<br>Niagara Falls, ON, Canada</address>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-company">Akita Labs Inc.</p>
+        <address>4551 Zimmerman Avenue<br>Niagara Falls, ON, Canada</address>
+      </div>
+      <a class="text-link" href="#inquire">Contact sales <span aria-hidden="true">↗</span></a>
     </div>
-    <a href="#inquire">Contact sales</a>
   </footer>
 </body>
 </html>
