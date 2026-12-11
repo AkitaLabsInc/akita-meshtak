@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" data-theme="mesh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Bring ATAK positions and team chat to compatible LoRa radios. Talk with Akita Labs about a demo, pilot, or licensing quote.">
+  <meta name="theme-color" content="#0b100e">
+  <title>Akita MeshTAK | Off-grid ATAK communications</title>
+  <link rel="canonical" href="https://akitalabsinc.github.io/akita-meshtak/">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header" id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="./"><img src="./favicon.svg" width="32" height="32" alt="">Akita MeshTAK</a>
+      <nav aria-label="Main navigation">
+        <a class="header-detail" href="#how-it-works">How it works</a>
+        <a class="button button-outline button-small" href="#inquire">Contact sales</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">ATAK + LoRa</p>
+          <h1 id="headline">Stay connected<br><em>off the grid.</em></h1>
+          <p class="intro">Share positions and short messages from ATAK over a LoRa mesh when cellular coverage drops out.</p>
+          <div class="actions">
+            <a class="button button-primary" href="#inquire">Request a demo or quote</a>
+            <a class="button button-outline" href="#how-it-works">See how it works</a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img src="./images/field-concept.webp" alt="A compact radio and phone on a rocky overlook above an evergreen valley" width="1536" height="1024" fetchpriority="high">
+          <figcaption>Field setup concept</figcaption>
+        </figure>
+      </div>
+      <dl class="wrap callouts">
+        <div class="callout"><dt>Field app</dt><dd>ATAK on Android</dd></div>
+        <div class="callout"><dt>Onboard radio</dt><dd>915 MHz LoRa</dd></div>
+        <div class="callout"><dt>Validated on the bench</dt><dd>Heltec V3 and V4</dd></div>
+      </dl>
+    </section>
+    <section class="wrap section split" id="how-it-works" aria-labelledby="workflow-title">
+      <div>
+        <h2 id="workflow-title">From ATAK to the mesh</h2>
+        <ol class="steps">
+          <li><div><h3>Pair your Android device.</h3><p>Connect the Akita MeshTAK plugin in ATAK to a provisioned Heltec over Bluetooth or USB.</p></div></li>
+          <li><div><h3>Run one radio per station.</h3><p>The onboard LoRa pilot uses a single Heltec for each station. Check the radio state and switch LoRa on or off from ATAK.</p></div></li>
+          <li><div><h3>Extend coverage with compatible relays.</h3><p>A stock Meshtastic node can relay private MeshTAK traffic when its region, modem preset, and frequency slot match and its rebroadcast settings permit it.</p></div></li>
+        </ol>
+      </div>
+      <figure class="product-figure">
+        <img src="./images/onboard-lora.webp" alt="Akita MeshTAK menu in ATAK showing options to turn onboard LoRa on or off and read its status" width="1440" height="648" loading="lazy">
+        <figcaption>Onboard LoRa controls in the ATAK plugin</figcaption>
+      </figure>
+    </section>
+    <section class="evaluation section" aria-labelledby="evaluation-title">
+      <div class="wrap">
+        <div class="evaluation-intro">
+          <h2 id="evaluation-title">Plan a field pilot</h2>
+          <p>A pilot lets your team test coverage in its own terrain, confirm relay compatibility, and check delivery of position reports and short messages.</p>
+        </div>
+        <div class="evaluation-grid">
+          <article><h3>Hardware</h3><p>Onboard 915 MHz has been bench-tested on the Heltec WiFi LoRa 32 V3 and V4.</p></article>
+          <article><h3>Relay compatibility</h3><p>A stock Heltec Wireless Tracker V1.1 forwarded MeshTAK traffic in a controlled bench test.</p></article>
+          <article><h3>Commercial licensing</h3><p>Ask about plugin seats, firmware licenses, provisioning assistance, and evaluation kits.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="wrap section contact" id="inquire" aria-labelledby="contact-title">
+      <div class="contact-copy">
+        <h2 id="contact-title">Discuss your MeshTAK setup</h2>
+        <p>Tell us how your team uses ATAK, roughly how many stations you need, and what you want to evaluate.</p>
+      </div>
+      <div class="form-panel">
+        <ul class="inquiry-options" aria-label="Sales inquiry options">
+          <li><div><h3>Demo</h3><p>See how it fits your workflow.</p></div><a class="button button-primary" href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20demo%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20demo%20for%20Akita%20MeshTAK.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20see%3F%0D%0A%0D%0AThank%20you.">Request a demo</a></li>
+          <li><div><h3>Pilot</h3><p>Evaluate the product with your team.</p></div><a class="button button-outline" href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20pilot%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20pilot%20for%20Akita%20MeshTAK.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AWhat%20would%20you%20like%20to%20test%2C%20and%20when%3F%0D%0A%0D%0AThank%20you.">Discuss a pilot</a></li>
+          <li><div><h3>Quote</h3><p>Discuss licensing and support.</p></div><a class="button button-outline" href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20quote%20inquiry&amp;body=Hello%20Akita%20Labs%2C%0D%0A%0D%0AI&#39;m%20interested%20in%20a%20quote%20for%20Akita%20MeshTAK.%0D%0A%0D%0AName%3A%0D%0AOrganization%3A%0D%0AHow%20many%20users%2C%20stations%2C%20or%20sites%20would%20the%20quote%20cover%3F%0D%0A%0D%0AThank%20you.">Request a quote</a></li>
+        </ul>
+        <p class="inquiry-email">The links open your email app. You can also email <a href="mailto:info@akitaengineering.com?subject=Akita%20MeshTAK%20sales%20inquiry">info@akitaengineering.com</a> directly.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><p>Akita MeshTAK</p><a href="#inquire">Contact sales</a></footer>
+</body>
+</html>
